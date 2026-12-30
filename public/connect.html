@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connect | EECT Youth</title>
+  <meta name="claude:search" content="Connect page of a church youth ministry website: first-visit steps, a message form for visiting, joining a team or prayer requests, and Instagram and TikTok links." />
+  <meta name="description" content="New to the EECT youth ministry? Plan a visit, join a team or send a prayer request." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero ph-connect">
+    <div class="container">
+      <p class="eyebrow" data-i18n="connectEyebrow">Connect</p>
+      <h1 data-i18n="connectTitle">Let’s Connect</h1>
+      <p data-i18n="connectLead">New here, ready to serve, or need someone to pray with you? We’d love to hear from you.</p>
+    </div>
+    <div class="tilet" aria-hidden="true"></div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--dark" data-i18n="newEyebrow">New Here?</p>
+        <h2 data-i18n="newTitle">Your first visit, made easy</h2>
+        <ol class="steps">
+          <li><b data-i18n="s1t">Come as you are.</b> <span data-i18n="s1">No dress code, no pressure. Jeans are welcome.</span></li>
+          <li><b data-i18n="s2t">Find the youth room.</b> <span data-i18n="s2">Use the side entrance. A greeter will meet you at the door.</span></li>
+          <li><b data-i18n="s3t">Stay for food.</b> <span data-i18n="s3">Every Saturday program ends with food and time to hang out.</span></li>
+          <li><b data-i18n="s4t">Say hi.</b> <span data-i18n="s4">Fill out the form so a leader can welcome you and help you connect.</span></li>
+        </ol>
+        <div class="weekly-box" id="weeklyBox"></div>
+      </div>
+      <form class="card form" id="connectForm">
+        <h3 data-i18n="formTitle">Send us a message</h3>
+        <div class="form__row">
+          <label><span data-i18n="fFirst">First name</span><input name="first" required /></label>
+          <label><span data-i18n="fLast">Last name</span><input name="last" required /></label>
+        </div>
+        <label><span data-i18n="fEmail">Email</span><input type="email" name="email" required /></label>
+        <label><span data-i18n="fAbout">I’m reaching out about</span>
+          <select name="topic" id="topic">
+            <option value="visit" data-i18n="tVisit">I’m new / planning to visit</option>
+            <option value="team" data-i18n="tTeam">Joining a team</option>
+            <option value="prayer" data-i18n="tPrayer">A prayer request</option>
+            <option value="christ" data-i18n="tChrist">I want to follow Jesus</option>
+            <option value="other" data-i18n="tOther">Something else</option>
+          </select>
+        </label>
+        <label id="teamPick" hidden><span data-i18n="fTeam">Which team?</span><select name="team" id="teamSelect"></select></label>
+        <label><span data-i18n="fMsg">Message</span><textarea name="message" rows="4"></textarea></label>
+        <button class="btn btn--full" type="submit" data-i18n="fSend">Send</button>
+        <p class="form__ok" id="formOk" hidden data-i18n="fOk">Thank you! Your email app will open so you can send this to our youth team.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="acc-grid">
+        <details class="acc" id="christ" open>
+          <summary data-i18n="a2t">Accept Christ</summary>
+          <p data-i18n="a2">God loves you deeply and calls you into new life through His Son, Jesus Christ. If you’re ready to follow Jesus, we’d love to pray with you and walk with you.</p>
+          <a class="btn btn--sm" href="#connectForm" data-topic="christ" data-i18n="a2c">Talk to a leader</a>
+        </details>
+        <details class="acc" id="prayer" open>
+          <summary data-i18n="a3t">Prayer</summary>
+          <p data-i18n="a3">Whatever you’re facing (school, family, faith, the future), you don’t have to face it alone. Send us a request and our prayer team will pray for you.</p>
+          <a class="btn btn--sm" href="#connectForm" data-topic="prayer" data-i18n="a3c">Send a prayer request</a>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="socialband">
+    <div class="container socialband__inner">
+      <div>
+        <h2 data-i18n="followTitle">Follow the journey</h2>
+        <p data-i18n="followBody">Weekly updates, highlights and behind-the-scenes on Instagram and TikTok.</p>
+      </div>
+      <div class="socialband__btns" id="socialBtns"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script type="module" src="js/page-connect.js"></script>
+</body>
+</html>

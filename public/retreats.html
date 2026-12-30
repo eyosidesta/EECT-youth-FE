@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retreats | EECT Youth</title>
+  <meta name="claude:search" content="Retreats page of a church youth ministry website: the next retreat with registration, and past retreats with theme, guests, highlights, testimonies, a photo gallery and videos." />
+  <meta name="description" content="Photos, videos, guests and stories from EECT youth retreats, and registration for the next one." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero ph-retreats">
+    <div class="container">
+      <p class="eyebrow" data-i18n="retreatsEyebrow">Retreats</p>
+      <h1 data-i18n="retreatsTitle">Retreats</h1>
+      <p data-i18n="retreatsLead">Days away to rest, worship and grow together. Relive the past retreats and join the next one.</p>
+    </div>
+    <div class="tilet" aria-hidden="true"></div>
+  </section>
+
+  <section class="section section--dark" id="nextRetreat" hidden>
+    <div class="container">
+      <p class="eyebrow" data-i18n="nextRetreat">Next Retreat</p>
+      <div class="events" id="nextRetreatList"></div>
+    </div>
+  </section>
+
+  <nav class="yearnav" id="yearNav"></nav>
+  <div id="retreats"></div>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="modal__close" aria-label="Close">×</button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Previous">‹</button>
+    <figure><div id="lbMedia"></div><figcaption id="lbCaption"></figcaption></figure>
+    <button class="lightbox__nav lightbox__next" aria-label="Next">›</button>
+  </dialog>
+
+  <div id="site-footer"></div>
+  <script type="module" src="js/page-retreats.js"></script>
+</body>
+</html>

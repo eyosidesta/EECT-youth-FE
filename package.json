@@ -1,0 +1,12 @@
+{
+  "name": "eect-youth-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Youth ministry website and leaders' dashboard (hosted on Vercel)",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node --test test/"
+  }
+}

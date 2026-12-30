@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events | EECT Youth</title>
+  <meta name="claude:search" content="Events page of a church youth ministry website listing upcoming special events with filters and a Register button that opens each event's own sign-up form." />
+  <meta name="description" content="Upcoming events and registration for the EECT youth ministry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero ph-events">
+    <div class="container">
+      <p class="eyebrow" data-i18n="eventsEyebrow">Events</p>
+      <h1 data-i18n="eventsTitle">Upcoming Events</h1>
+      <p data-i18n="eventsLead">The important dates for our youth ministry. Register right here when an event needs it.</p>
+    </div>
+    <div class="tilet" aria-hidden="true"></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <p class="muted" data-i18n="evNote">Our weekly Saturday program happens every week. Only special events are listed here.</p>
+        <div class="filters filters--light" id="eventFilters">
+          <button class="chip is-active" data-filter="all" data-i18n="fAll">All</button>
+          <button class="chip" data-filter="youth" data-i18n="g1t">Youth</button>
+          <button class="chip" data-filter="ya" data-i18n="g2t">Young Adults</button>
+        </div>
+      </div>
+      <div class="events events--light" id="eventList"><p class="events__empty">…</p></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script type="module" src="js/page-events.js"></script>
+</body>
+</html>

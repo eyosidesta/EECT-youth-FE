@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EECT Youth | Ethiopian Evangelical Church Toronto Youth Ministry</title>
+  <meta name="claude:search" content="Home page of a church youth and young adults ministry website, with a live countdown to the next program, upcoming events with registration, and links to teams, retreats and connect pages. Navy and gold with an Ethiopian woven-border stripe; switches between English and Amharic." />
+  <meta name="description" content="The youth ministry of the Ethiopian Evangelical Church in Toronto: Saturday programs, events, retreats and teams for youth and young adults." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- To use a real group photo, see .hero in styles.css -->
+    <div class="hero__overlay"></div>
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow" data-i18n="heroEyebrow">Youth &amp; Young Adults Ministry</p>
+        <h1 data-i18n="heroTitle">Rooted in Christ.<br />Rising Together.</h1>
+        <p class="hero__verse" data-i18n="heroVerse">“Don’t let anyone look down on you because you are young, but set an example for the believers.” 1 Timothy 4:12</p>
+        <div class="hero__ctas">
+          <a href="events.html" class="btn" data-i18n="heroCta1">Upcoming Events</a>
+          <a href="connect.html" class="btn btn--ghost" data-i18n="heroCta2">I’m New</a>
+        </div>
+      </div>
+      <div class="feature" id="featureCard" hidden></div>
+    </div>
+    <div class="tilet" aria-hidden="true"></div>
+  </section>
+
+  <!-- WEEKLY STRIP -->
+  <div class="weekly" id="weeklyStrip" hidden></div>
+
+  <!-- WELCOME -->
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow eyebrow--dark" data-i18n="welcomeEyebrow">Welcome</p>
+        <h2 data-i18n="welcomeTitle">Whether you’re curious or committed, you belong here.</h2>
+        <p data-i18n="welcomeBody1">We are the youth and young adults of the Ethiopian Evangelical Church in Toronto: a community growing in faith, building real friendships, and living out God’s Word in everyday life.</p>
+        <a href="about.html" class="btn btn--dark" data-i18n="moreAbout">More about us</a>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><h3 data-i18n="p1t">Connect</h3><p data-i18n="p1">Real friendships with people who share your faith and your culture.</p></div>
+        <div class="pillar"><h3 data-i18n="p2t">Grow</h3><p data-i18n="p2">Bible study, honest questions, prayer and mentoring.</p></div>
+        <div class="pillar"><h3 data-i18n="p3t">Serve</h3><p data-i18n="p3">Use your gifts on our worship, media, prayer and serving teams.</p></div>
+        <div class="pillar"><h3 data-i18n="p4t">Go</h3><p data-i18n="p4">Share the love of Jesus with our generation in the GTA.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow" data-i18n="evEyebrow">Don’t Miss Out</p>
+          <h2 data-i18n="evTitle">Upcoming Events</h2>
+        </div>
+        <a href="events.html" class="btn btn--ghost btn--sm" data-i18n="allEvents">All events →</a>
+      </div>
+      <div class="events" id="homeEvents"><p class="events__empty">…</p></div>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow eyebrow--dark center" data-i18n="exploreEyebrow">Get Involved</p>
+      <h2 class="center" data-i18n="exploreTitle">There’s a place for you</h2>
+      <div class="explore">
+        <a href="teams.html" class="explore__card x1"><span>🎤</span><h3 data-i18n="navTeams">Teams</h3><p data-i18n="exTeams">Worship, prayer, media, serving and more. Find where you fit.</p><b data-i18n="seeTeams">See the teams →</b></a>
+        <a href="retreats.html" class="explore__card x2"><span>⛺</span><h3 data-i18n="navRetreats">Retreats</h3><p data-i18n="exRetreats">Photos, videos and stories from our past retreats, and the next one.</p><b data-i18n="seeRetreats">Relive the retreats →</b></a>
+        <a href="connect.html" class="explore__card x3"><span>👋</span><h3 data-i18n="navConnect">Connect</h3><p data-i18n="exConnect">New here? Want to join a team or need prayer? Let’s talk.</p><b data-i18n="getConnected">Get connected →</b></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="socialband">
+    <div class="container socialband__inner">
+      <div>
+        <h2 data-i18n="followTitle">Follow the journey</h2>
+        <p data-i18n="followBody">Weekly updates, highlights and behind-the-scenes on Instagram and TikTok.</p>
+      </div>
+      <div class="socialband__btns" id="socialBtns"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script type="module" src="js/page-home.js"></script>
+</body>
+</html>
