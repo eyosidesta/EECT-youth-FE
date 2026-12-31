@@ -15,71 +15,65 @@ export const CONTACT = {
   phone: "+1 (000) 000-0000",                                      // TODO
 };
 
+/* ---------- Background videos (silent, looping) ----------
+   To use your own: upload an MP4 to DigitalOcean Spaces, put its link in src, and delete the credit line.
+   Best: 10 to 30 seconds, 1280×720, no sound, under 8 MB. For the round one, keep people in the middle. */
+export const VIDEOS = {
+  home: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/Toronto_Skyline2.webm/Toronto_Skyline2.webm.720p.vp9.webm", // TODO: placeholder
+    credit: { text: "Video: LeoTor, CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Toronto_Skyline2.webm" },
+  },
+  about: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/CN_Tower_Skywalk_in_Toronto.webm/CN_Tower_Skywalk_in_Toronto.webm.480p.vp9.webm", // TODO: placeholder
+    credit: { text: "Video: Lucastphotography, CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:CN_Tower_Skywalk_in_Toronto.webm" },
+  },
+};
+
 /* ---------- Teams (teams.html) ---------- */
 export const TEAMS = [
   {
-    id: "worship", icon: "🎤", color: "c-navy",
-    name: { en: "Worship Team", am: "የአምልኮ ቡድን" },
-    tagline: { en: "Leading our generation into God’s presence", am: "ትውልዳችንን ወደ እግዚአብሔር ሀልዎት መምራት" },
-    about: "Singers and musicians who lead worship at Saturday programs, retreats and special events, in English and Amharic.",
-    does: ["Lead worship every Saturday", "Weekly rehearsal & prayer", "Write and learn new songs together"],
-    meets: "Rehearsal · Fridays 7 PM",
-    verse: "John 4:24",
-  },
-  {
-    id: "prayer", icon: "🙏", color: "c-red",
+    id: "prayer", icon: "🙏",
     name: { en: "Prayer Team", am: "የጸሎት ቡድን" },
     tagline: { en: "United through prayer", am: "በጸሎት አንድ መሆን" },
     about: "The heartbeat of the ministry. We pray for every program, every event and every prayer request that comes in.",
-    does: ["Pray before every program", "Follow up on prayer requests", "Lead monthly prayer nights"],
-    meets: "Before every Saturday program",
+    does: ["Pray for every program and event", "Pray for the requests people send us", "Lead the ministry in prayer"],
     verse: "Matthew 7:7",
   },
   {
-    id: "media", icon: "🎬", color: "c-gold",
+    id: "worship", icon: "🎤",
+    name: { en: "Worship Team", am: "የአምልኮ ቡድን" },
+    tagline: { en: "Leading our generation into God’s presence", am: "ትውልዳችንን ወደ እግዚአብሔር ሀልዎት መምራት" },
+    about: "Singers and musicians who lead worship at Saturday programs, retreats and special events.",
+    does: ["Lead worship on Saturdays", "Rehearse and pray together", "Lead worship at retreats and events"],
+    verse: "John 4:24",
+  },
+  {
+    id: "media", icon: "🎬",
     name: { en: "Media Team", am: "የሚዲያ ቡድን" },
     tagline: { en: "Telling the story with creativity", am: "ታሪኩን በፈጠራ መንገር" },
     about: "Photographers, videographers, designers and editors who run our Instagram and TikTok, capture retreats and handle sound and slides.",
-    does: ["Photos & videos at events", "Instagram & TikTok content", "Slides, sound and livestream"],
-    meets: "Planning · first Sunday of the month",
+    does: ["Photos & videos at events", "Instagram & TikTok content", "Slides and sound"],
     verse: "Colossians 3:23",
   },
   {
-    // TODO: choose the final name for this team (deacons / serving team)
-    id: "serving", icon: "🤝", color: "c-green",
-    name: { en: "Serving Team", am: "የአገልግሎት ቡድን" },
+    id: "deacon", icon: "🤝",
+    name: { en: "Deacon Team", am: "የዲያቆናት ቡድን" },
     tagline: { en: "Serving with our hands and hearts", am: "በእጃችንና በልባችን ማገልገል" },
     about: "Like the deacons in Acts 6, this team makes everything run: setting up, welcoming, serving food and caring for every detail.",
     does: ["Set up and clean up programs", "Welcome and usher guests", "Food and logistics for events and retreats"],
-    meets: "30 minutes before every program",
     verse: "Acts 6:3",
-  },
-  {
-    id: "outreach", icon: "🌍", color: "c-purple",
-    name: { en: "Outreach Team", am: "የወንጌል ሥርጭት ቡድን" },
-    tagline: { en: "Sharing God’s love in our city", am: "የእግዚአብሔርን ፍቅር በከተማችን ማካፈል" },
-    about: "Taking the gospel beyond our walls: inviting friends, serving in the GTA and planning outreach events.",
-    does: ["Community service days", "Evangelism & invitation nights", "Christmas & Easter outreach"],
-    meets: "Monthly",
-    verse: "Matthew 28:19",
-  },
-  {
-    id: "bible", icon: "📖", color: "c-teal",
-    name: { en: "Bible Study Team", am: "የመጽሐፍ ቅዱስ ጥናት ቡድን" },
-    tagline: { en: "Growing deeper in the Word", am: "በቃሉ ጠልቆ ማደግ" },
-    about: "Leaders who prepare and lead small-group Bible studies, and walk with new believers.",
-    does: ["Lead small groups", "Prepare study guides", "Mentor new believers"],
-    meets: "Every 2nd Wednesday",
-    verse: "2 Timothy 3:16",
   },
 ];
 
-/* ---------- Leaders (about.html) ---------- */
+/* ---------- Leaders (about.html) ----------
+   role is optional, for example role: "Worship leader". photo is a link to a square picture. */
 export const LEADERS = [
-  { name: "Pastor Name", role: "Youth Pastor", photo: "" },
-  { name: "Leader Name", role: "Youth Coordinator", photo: "" },
-  { name: "Leader Name", role: "Young Adults Lead", photo: "" },
-  { name: "Leader Name", role: "Worship Leader", photo: "" },
+  { name: "Birukti", role: "", photo: "" },
+  { name: "Nathnael", role: "", photo: "" },
+  { name: "Beka", role: "", photo: "" },
+  { name: "Kuka", role: "", photo: "" },
+  { name: "Mafi", role: "", photo: "" },
+  { name: "Nahom", role: "", photo: "" },
 ];
 
 /* ---------- Sample past retreats (DEMO MODE ONLY) ----------

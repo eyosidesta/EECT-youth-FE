@@ -8,7 +8,6 @@ import { DEMO_MODE } from "./config.js";
 import { SAMPLE_RETREATS } from "./content.js";
 import { fromToronto, torontoDay, torontoParts } from "./time.js";
 
-export const AUDIENCES = { all: "Everyone", youth: "Youth (13–18)", ya: "Young Adults (18–30)" };
 export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export const FIELD_TYPES = {
@@ -33,9 +32,6 @@ export const TEMPLATES = {
   basic: () => [f("Full name", "text"), f("Email", "email"), f("Phone", "phone", false)],
   retreat: () => [
     f("Full name", "text"), f("Email", "email"), f("Phone", "phone"), f("Age", "number"),
-    f("Group", "radio", true, ["Youth (13–18)", "Young Adults (18–30)"]),
-    f("Parent / guardian name (if under 18)", "text", false),
-    f("Parent / guardian phone (if under 18)", "phone", false),
     f("Emergency contact (name & phone)", "text"),
     f("T-shirt size", "select", true, ["XS", "S", "M", "L", "XL", "XXL"]),
     f("Allergies or medical needs", "textarea", false),
@@ -69,7 +65,7 @@ export function registrationState(ev, count) {
 /* =========================================================
    DEMO STORE (localStorage)
    ========================================================= */
-const KEY = "eect-youth-demo-v3";
+const KEY = "eect-youth-demo-v4";
 // Browser storage can be missing in embedded viewers: fall back to memory for this visit
 const mem = {};
 const ls = {
@@ -84,12 +80,12 @@ const at = (...when) => fromToronto(...when).toISOString();
 
 function seed() {
   return {
-    settings: { weekly_enabled: true, weekly_title: "Saturday Youth Program", weekly_day: 6, weekly_time: "16:00", weekly_location: "Youth Room" },
+    settings: { weekly_enabled: true, weekly_title: "Saturday Youth Program", weekly_day: 6, weekly_time: "18:30", weekly_end_time: "21:00", weekly_location: "Youth Room" },
     events: [
       { id: uid(), title: "Youth Christmas Dinner Night", description: "An evening of Ethiopian food, worship, games and a short Christmas message. Bring a friend!", starts_at: at(2026, 12, 19, 18), ends_at: at(2026, 12, 19, 22), location: "Church Fellowship Hall", audience: "all", published: true, featured: true, registration_enabled: true, registration_deadline: at(2026, 12, 16, 23, 59), capacity: 120, form_fields: TEMPLATES.dinner(), created_at: new Date().toISOString() },
       { id: uid(), title: "New Year’s Eve Prayer Night", description: "Worship and pray into 2027 together.", starts_at: at(2026, 12, 31, 21), ends_at: at(2027, 1, 1, 1), location: "Main Sanctuary", audience: "all", published: true, featured: false, registration_enabled: false, registration_deadline: null, capacity: null, form_fields: [], created_at: new Date().toISOString() },
       { id: uid(), title: "Youth Winter Retreat 2027", category: "retreat", description: "Three days away to rest, worship and grow. Cost includes meals, lodging and transport.", starts_at: at(2027, 2, 12, 17), ends_at: at(2027, 2, 14, 15), location: "Camp (to be announced)", audience: "all", published: true, featured: true, registration_enabled: true, registration_deadline: at(2027, 1, 31, 23, 59), capacity: 60, form_fields: TEMPLATES.retreat(), created_at: new Date().toISOString() },
-      { id: uid(), title: "Amharic Fellowship Service", description: "Our monthly service in Amharic: prayer, worship and the Word.", starts_at: at(2027, 1, 9, 17), ends_at: at(2027, 1, 9, 19), location: "Main Sanctuary", audience: "ya", published: true, featured: false, registration_enabled: false, registration_deadline: null, capacity: null, form_fields: [], created_at: new Date().toISOString() },
+      { id: uid(), title: "Prayer & Worship Night", description: "An evening of prayer, worship and the Word.", starts_at: at(2027, 1, 9, 17), ends_at: at(2027, 1, 9, 19), location: "Main Sanctuary", audience: "all", published: true, featured: false, registration_enabled: false, registration_deadline: null, capacity: null, form_fields: [], created_at: new Date().toISOString() },
     ],
     registrations: [],
     retreats: SAMPLE_RETREATS.map((r) => ({ id: uid(), published: true, created_at: new Date().toISOString(), ...JSON.parse(JSON.stringify(r)) })),
@@ -151,6 +147,10 @@ function demoStore() {
       db.registrations = db.registrations.filter((r) => r.id !== id);
       save();
     },
+    async sendMessage(m) { db = load(); (db.messages ||= []).unshift({ id: uid(), done: false, created_at: new Date().toISOString(), ...m }); save(); },
+    async listMessages() { db = load(); return [...(db.messages || [])].sort((a, b) => a.done - b.done); },
+    async setMessageDone(id, done) { db = load(); db.messages.find((m) => m.id === id).done = done; save(); },
+    async deleteMessage(id) { db = load(); db.messages = db.messages.filter((m) => m.id !== id); save(); },
     async getSettings() { db = load(); return db.settings; },
     async saveSettings(s) { db = load(); db.settings = s; save(); },
     async resetDemo() { ls.del(KEY); db = load(); },
@@ -209,6 +209,10 @@ function apiStore() {
     register: (ev, answers) => api(`/events/${ev.id}/registrations`, { answers }),
     listRegistrations: (eventId) => api(`/events/${eventId}/registrations`),
     deleteRegistration: (eventId, id) => api(`/events/${eventId}/registrations/${id}`, null, "DELETE"),
+    sendMessage: (m) => api("/messages", m),
+    listMessages: () => api("/messages"),
+    setMessageDone: (id, done) => api(`/messages/${id}`, { done }, "PATCH"),
+    deleteMessage: (id) => api(`/messages/${id}`, null, "DELETE"),
     getSettings: () => api("/settings"),
     saveSettings: ({ id, ...body }) => api("/settings", body, "PUT"),
     listRetreats: ({ all = false } = {}) => api(all ? "/retreats/all" : "/retreats"),
@@ -238,11 +242,14 @@ export const getStore = async () => (store ||= DEMO_MODE ? demoStore() : apiStor
 /* ---------- Countdown target: soonest featured event or next weekly program ---------- */
 export function nextWeekly(settings, from = new Date()) {
   if (!settings?.weekly_enabled) return null;
-  const [h, m] = (settings.weekly_time || "16:00").split(":").map(Number);
+  const clock = (time) => time.split(":").map(Number);
+  const [h, m] = clock(settings.weekly_time || "18:30");
+  const [endH, endM] = settings.weekly_end_time ? clock(settings.weekly_end_time) : [h + 3, m];
+  const minutes = (endH - h) * 60 + (endM - m);
   const today = torontoParts(from);
   const inDays = (Number(settings.weekly_day) - today.weekday + 7) % 7;
   const startIn = (days) => fromToronto(today.year, today.month, today.day + days, h, m);
-  const endOf = (start) => new Date(start.getTime() + 3 * 3600e3); // a weekly program "is happening" for 3 hours
+  const endOf = (start) => new Date(start.getTime() + minutes * 60e3);
   let t = startIn(inDays);
   if (endOf(t) <= from) t = startIn(inDays + 7);
   const end = endOf(t);

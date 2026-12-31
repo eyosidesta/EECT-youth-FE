@@ -4,23 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EECT Youth | Ethiopian Evangelical Church Toronto Youth Ministry</title>
-  <meta name="claude:search" content="Home page of a church youth and young adults ministry website, with a live countdown to the next program, upcoming events with registration, and links to teams, retreats and connect pages. Navy and gold with an Ethiopian woven-border stripe; switches between English and Amharic." />
-  <meta name="description" content="The youth ministry of the Ethiopian Evangelical Church in Toronto: Saturday programs, events, retreats and teams for youth and young adults." />
+  <meta name="claude:search" content="Home page of a church young adults ministry website, with a live countdown to the next program, upcoming events with registration, and links to teams, retreats and connect pages. Navy and gold with an Ethiopian woven-border stripe; switches between English and Amharic." />
+  <meta name="description" content="The youth ministry of the Ethiopian Evangelical Church in Toronto: Saturday programs, events, retreats and teams for Ethiopian young adults." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="nav-over">
   <div id="site-header"></div>
 
   <!-- HERO -->
   <section class="hero">
-    <!-- To use a real group photo, see .hero in styles.css -->
+    <!-- To change the video, see VIDEOS in js/content.js -->
+    <div class="hero__video" data-video></div>
     <div class="hero__overlay"></div>
     <div class="container hero__grid">
       <div class="hero__content">
-        <p class="eyebrow" data-i18n="heroEyebrow">Youth &amp; Young Adults Ministry</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">Ethiopian Young Adults Ministry</p>
         <h1 data-i18n="heroTitle">Rooted in Christ.<br />Rising Together.</h1>
         <p class="hero__verse" data-i18n="heroVerse">“Don’t let anyone look down on you because you are young, but set an example for the believers.” 1 Timothy 4:12</p>
         <div class="hero__ctas">
@@ -30,7 +31,6 @@
       </div>
       <div class="feature" id="featureCard" hidden></div>
     </div>
-    <div class="tilet" aria-hidden="true"></div>
   </section>
 
   <!-- WEEKLY STRIP -->
@@ -42,13 +42,13 @@
       <div>
         <p class="eyebrow eyebrow--dark" data-i18n="welcomeEyebrow">Welcome</p>
         <h2 data-i18n="welcomeTitle">Whether you’re curious or committed, you belong here.</h2>
-        <p data-i18n="welcomeBody1">We are the youth and young adults of the Ethiopian Evangelical Church in Toronto: a community growing in faith, building real friendships, and living out God’s Word in everyday life.</p>
+        <p data-i18n="welcomeBody1">We are the Ethiopian young adults of the Ethiopian Evangelical Church in Toronto: a community growing in faith, building real friendships, and living out God’s Word in everyday life.</p>
         <a href="about.html" class="btn btn--dark" data-i18n="moreAbout">More about us</a>
       </div>
       <div class="pillars">
         <div class="pillar"><h3 data-i18n="p1t">Connect</h3><p data-i18n="p1">Real friendships with people who share your faith and your culture.</p></div>
         <div class="pillar"><h3 data-i18n="p2t">Grow</h3><p data-i18n="p2">Bible study, honest questions, prayer and mentoring.</p></div>
-        <div class="pillar"><h3 data-i18n="p3t">Serve</h3><p data-i18n="p3">Use your gifts on our worship, media, prayer and serving teams.</p></div>
+        <div class="pillar"><h3 data-i18n="p3t">Serve</h3><p data-i18n="p3">Use your gifts on our prayer, worship, media and deacon teams.</p></div>
         <div class="pillar"><h3 data-i18n="p4t">Go</h3><p data-i18n="p4">Share the love of Jesus with our generation in the GTA.</p></div>
       </div>
     </div>
@@ -74,7 +74,7 @@
       <p class="eyebrow eyebrow--dark center" data-i18n="exploreEyebrow">Get Involved</p>
       <h2 class="center" data-i18n="exploreTitle">There’s a place for you</h2>
       <div class="explore">
-        <a href="teams.html" class="explore__card x1"><span>🎤</span><h3 data-i18n="navTeams">Teams</h3><p data-i18n="exTeams">Worship, prayer, media, serving and more. Find where you fit.</p><b data-i18n="seeTeams">See the teams →</b></a>
+        <a href="teams.html" class="explore__card x1"><span>🎤</span><h3 data-i18n="navTeams">Teams</h3><p data-i18n="exTeams">Prayer, worship, media and deacon teams. Find where you fit.</p><b data-i18n="seeTeams">See the teams →</b></a>
         <a href="retreats.html" class="explore__card x2"><span>⛺</span><h3 data-i18n="navRetreats">Retreats</h3><p data-i18n="exRetreats">Photos, videos and stories from our past retreats, and the next one.</p><b data-i18n="seeRetreats">Relive the retreats →</b></a>
         <a href="connect.html" class="explore__card x3"><span>👋</span><h3 data-i18n="navConnect">Connect</h3><p data-i18n="exConnect">New here? Want to join a team or need prayer? Let’s talk.</p><b data-i18n="getConnected">Get connected →</b></a>
       </div>

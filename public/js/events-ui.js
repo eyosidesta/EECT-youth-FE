@@ -12,7 +12,6 @@ export function whenText(ev) {
   if (ev.ends_at && !sameDay(ev.starts_at, ev.ends_at)) return `${fmtDay(ev.starts_at)} – ${fmtDay(ev.ends_at)}`;
   return `${fmtDay(ev.starts_at)} · ${fmtTime(ev.starts_at)}${ev.ends_at ? " – " + fmtTime(ev.ends_at) : ""}`;
 }
-const audienceLabel = (a) => ({ youth: T("aYouth"), ya: T("aYA"), all: T("everyone") }[a] || T("everyone"));
 
 export const upcoming = (list = data.events) => list.filter((e) => new Date(e.ends_at || e.starts_at) >= new Date());
 
@@ -30,7 +29,7 @@ export function eventCard(e) {
   return `<article class="event${e.featured ? " event--featured" : ""}">
     <div class="event__top">
       <div class="event__date"><b>${torontoParts(e.starts_at).day}</b><small>${formatDate(e.starts_at, { month: "short" }).replace(".", "").toUpperCase()}</small></div>
-      <div><span class="event__tag">${e.category === "retreat" ? "⛺ " + T("retreat") + " · " : ""}${esc(audienceLabel(e.audience))}</span><h3>${esc(e.title)}</h3></div>
+      <div><span class="event__tag">${e.category === "retreat" ? "⛺ " + T("retreat") : e.featured ? "★ " + T("featured") : T("event")}</span><h3>${esc(e.title)}</h3></div>
     </div>
     <div class="event__body">
       <p class="event__meta">${esc(whenText(e))}${e.location ? " · " + esc(e.location) : ""}</p>

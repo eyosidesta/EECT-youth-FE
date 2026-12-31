@@ -1,7 +1,10 @@
-import { initLayout, onLang, onTarget, getTarget, T, $, ICONS, data } from "./layout.js";
+import { initLayout, onLang, onTarget, getTarget, T, $, ICONS, data, weeklyTime } from "./layout.js";
 import { eventCard, upcoming, whenText, regBlock, setRerender } from "./events-ui.js";
 import { esc, DAYS } from "./store.js";
-import { SOCIAL } from "./content.js";
+import { SOCIAL, VIDEOS } from "./content.js";
+import { backgroundVideo } from "./bg-video.js";
+
+backgroundVideo($(".hero"), VIDEOS.home);
 
 function renderFeature() {
   const t = getTarget(), card = $("#featureCard");
@@ -18,8 +21,7 @@ function renderFeature() {
 function renderWeekly() {
   const s = data.settings, el = $("#weeklyStrip");
   if (!s?.weekly_enabled) { el.hidden = true; return; }
-  const [h, m] = s.weekly_time.split(":").map(Number);
-  const time = new Date(2000, 0, 1, h, m).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
+  const time = weeklyTime(s);
   el.hidden = false;
   el.innerHTML = `<div class="container"><b>${esc(s.weekly_title)}</b> · ${esc(T("every"))} ${esc(T("day" + s.weekly_day))} · ${esc(time)}${s.weekly_location ? " · " + esc(s.weekly_location) : ""}</div>`;
 }

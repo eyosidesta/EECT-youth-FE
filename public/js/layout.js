@@ -79,7 +79,7 @@ function footerHtml() {
         <a href="admin.html" class="footer__admin" data-i18n="leadersLogin">Leaders login</a>
       </div>
     </div>
-    <div class="footer__bottom container">© ${new Date().getFullYear()} Ethiopian Evangelical Church Toronto · Youth Ministry</div>
+    <div class="footer__bottom container">© ${new Date().getFullYear()} Ethiopian Evangelical Church Toronto · Young Adults Ministry</div>
   </footer>`;
 }
 
@@ -99,6 +99,11 @@ export function applyLang(root = document) {
 }
 
 /* ---------- Data (events, registrations count, weekly program) ---------- */
+/** "6:30 p.m. – 9:00 p.m." */
+export function weeklyTime({ weekly_time, weekly_end_time }) {
+  const show = (time) => { const [h, m] = time.split(":").map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" }); };
+  return [weekly_time, weekly_end_time].filter(Boolean).map(show).join(" – ");
+}
 export const data = { store: null, events: [], counts: {}, settings: null };
 async function loadData() {
   try {
@@ -142,12 +147,25 @@ function tick() {
   });
 }
 
+/* Home page: the menu sits on the video until you scroll or open it (see .nav-over in styles.css) */
+function menuOverVideo() {
+  const topbar = $(".topbar"), header = $(".header");
+  const measure = () => document.documentElement.style.setProperty("--head-h", `${topbar.offsetHeight + header.offsetHeight}px`);
+  const solid = () => header.classList.toggle("is-solid", scrollY > topbar.offsetHeight || $("#nav").classList.contains("is-open"));
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(topbar); sizes.observe(header);
+  addEventListener("scroll", solid, { passive: true });
+  $("#burger").addEventListener("click", solid);
+  measure(); solid();
+}
+
 /* ---------- Init ---------- */
 export async function initLayout(page) {
   $("#site-header").outerHTML = headerHtml(page);
   $("#site-footer").outerHTML = footerHtml();
   const burger = $("#burger"), nav = $("#nav");
   burger.addEventListener("click", () => burger.setAttribute("aria-expanded", nav.classList.toggle("is-open")));
+  if (document.body.classList.contains("nav-over")) menuOverVideo();
   $("#langToggle").addEventListener("click", () => {
     lang = lang === "am" ? "en" : "am";
     try { localStorage.setItem("lang", lang); } catch {}

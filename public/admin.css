@@ -131,3 +131,12 @@ tr:last-child td { border-bottom: 0; }
   .invite-row { grid-template-columns: 1fr; }
   .abar { flex-wrap: wrap; gap: .6rem; }
 }
+
+/* Messages */
+.message__head { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin-bottom: .4rem; }
+.message__head h3 { margin: 0; }
+.message__head small { margin-left: auto; }
+.message p { margin: 0 0 .7rem; overflow-wrap: anywhere; }
+.message a { color: var(--navy); text-decoration: underline; }
+.message__text { white-space: pre-line; background: var(--tint); border-radius: 8px; padding: .8rem 1rem; }
+.message--done { opacity: .65; }

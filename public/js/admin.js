@@ -3,11 +3,12 @@
    Create events, build their registration forms, choose which
    ones the countdown shows, and see/export who registered.
    ========================================================= */
-import { getStore, esc, uid, AUDIENCES, DAYS, FIELD_TYPES, HAS_OPTIONS, TEMPLATES, registrationState } from "./store.js";
+import { getStore, esc, uid, DAYS, FIELD_TYPES, HAS_OPTIONS, TEMPLATES, registrationState } from "./store.js";
 import { formatDate, fromInput, fromToronto, toInput, torontoParts } from "./time.js";
 import { $, S, can, clone, toast, confirmLeave, markDirty, ask } from "./admin-shared.js";
 import { initAccount } from "./admin-account.js";
 import { initTeam } from "./admin-team.js";
+import { initMessages } from "./admin-messages.js";
 import { initRetreats } from "./admin-retreats.js";
 
 let store, events = [], counts = {}, current = null, tab = "details", retreatsUI;
@@ -92,7 +93,6 @@ function renderDetails() {
         <label>Ends<input type="datetime-local" name="ends_at" value="${toInput(ev.ends_at)}" /></label>
         <label>Location<input name="location" value="${esc(ev.location)}" placeholder="e.g. Fellowship Hall" /></label>
         <label>Type<select name="category"><option value="event" ${ev.category !== "retreat" ? "selected" : ""}>Event</option><option value="retreat" ${ev.category === "retreat" ? "selected" : ""}>Retreat (also shown on the Retreats page)</option></select></label>
-        <label>Who is it for?<select name="audience">${Object.entries(AUDIENCES).map(([k, v]) => `<option value="${k}" ${ev.audience === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
       </div>
     </div>
     <div class="box">
@@ -278,13 +278,14 @@ async function openWeekly() {
         <label>Location<input name="weekly_location" value="${esc(s.weekly_location)}" /></label>
         <label>Day<select name="weekly_day">${DAYS.map((d, i) => `<option value="${i}" ${Number(s.weekly_day) === i ? "selected" : ""}>${d}</option>`).join("")}</select></label>
         <label>Start time<input type="time" name="weekly_time" value="${esc(s.weekly_time)}" required /></label>
+        <label>End time<input type="time" name="weekly_end_time" value="${esc(s.weekly_end_time)}" required /></label>
       </div>
       <button class="btn">Save</button>
     </form>`;
   $("#weeklyForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const next = { ...s, weekly_enabled: fd.has("weekly_enabled"), weekly_title: fd.get("weekly_title"), weekly_location: fd.get("weekly_location"), weekly_day: Number(fd.get("weekly_day")), weekly_time: fd.get("weekly_time") };
+    const next = { ...s, weekly_enabled: fd.has("weekly_enabled"), weekly_title: fd.get("weekly_title"), weekly_location: fd.get("weekly_location"), weekly_day: Number(fd.get("weekly_day")), weekly_time: fd.get("weekly_time"), weekly_end_time: fd.get("weekly_end_time") };
     try { await store.saveSettings(next); toast("Saved ✓"); } catch (x) { toast("Could not save: " + x.message); }
   });
 }
@@ -307,8 +308,9 @@ async function showDash(user) {
     onClosed: showEmpty,
   });
   if (!store.demo) initTeam({ store, onOpen: closeEditor });
+  const messagesUI = can("admin") ? initMessages({ store, onOpen: closeEditor }) : null;
   showEmpty();
-  try { await Promise.all([refresh(), retreatsUI.refresh()]); }
+  try { await Promise.all([refresh(), retreatsUI.refresh(), messagesUI?.refresh()]); }
   catch (x) { $("#panel").innerHTML = `<div class="empty"><p>${esc(x.message)}</p></div>`; }
 }
 
